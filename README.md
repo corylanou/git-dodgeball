@@ -36,15 +36,38 @@ If words like "fork," "clone," "upstream," or "pull request" are confusing, chec
 
 Add your own creative dodgeball rule to our Epic Dodgeball Rules document. Since everyone will be adding their rule as #6, you'll learn how to handle merge conflicts when multiple people edit the same file!
 
+## Choose Your Path
+
+You can complete this exercise using **either**:
+
+- 🖥️ **Command Line (CLI)** - Use Git commands in your terminal (recommended for learning)
+- 🌐 **GitHub Web Interface** - Do everything in your browser (easier if Git isn't installed)
+
+Both paths teach you the same concepts! Pick whichever you're comfortable with.
+
+---
+
 ## Step-by-Step Instructions
 
-### Part 1: Fork and Clone
+### Part 1: Fork the Repository
 
-1. **Fork the repository**
-   - Click the "Fork" button at the top right of this repository
-   - This creates your own copy of the repo under your GitHub account
+**Everyone does this the same way:**
 
-2. **Clone your fork**
+1. **Make sure you're logged into GitHub**
+2. **Visit:** https://github.com/corylanou/git-dodgeball
+3. **Click the "Fork" button** (top right corner of the page)
+4. **Click "Create fork"** - This creates your own copy under your GitHub account
+5. **You'll be redirected to your fork:** `https://github.com/YOUR-USERNAME/git-dodgeball`
+
+✅ **Success!** You now have your own copy of the repository.
+
+---
+
+### Part 2: Add Your Custom Rule
+
+#### 🖥️ Option A: Using Command Line
+
+1. **Clone your fork to your computer**
 
    ```bash
    git clone https://github.com/YOUR-USERNAME/git-dodgeball.git
@@ -53,145 +76,220 @@ Add your own creative dodgeball rule to our Epic Dodgeball Rules document. Since
 
    Replace `YOUR-USERNAME` with your actual GitHub username
 
-3. **Set up the upstream remote** (so you can sync later)
+2. **Set up the upstream remote** (so you can sync later)
 
    ```bash
    git remote add upstream https://github.com/corylanou/git-dodgeball.git
    ```
 
-### Part 2: Add Your Custom Rule
-
-1. **Open the file**
-   - Open `dodgeball-rules.md` in VS Code or your favorite editor
-
-2. **Add your rule**
-   - Find line 6 where it says `(Add your custom rule here!)`
-   - Replace it with your own creative dodgeball rule
-   - Be creative! Examples:
-     - "If you catch a ball while doing a backflip, your whole team is back in"
-     - "Every 2 minutes, all balls turn into water balloons"
-     - "Players can form a human shield by holding hands"
-
-3. **Save the file**
-
-### Part 3: Commit and Push
-
-1. **Check what changed**
+3. **Open the file in your editor**
 
    ```bash
-   git status
-   git diff
+   code dodgeball-rules.md  # Opens in VS Code
+   # OR just open the file in any text editor
    ```
 
-2. **Stage your changes**
+4. **Edit line 6** - Replace `(Add your custom rule here!)` with your creative rule
+
+5. **Save the file**
+
+6. **Stage your changes**
 
    ```bash
    git add dodgeball-rules.md
    ```
 
-3. **Commit with a descriptive message**
+7. **Commit with a message**
 
    ```bash
-   git commit -m "Add custom dodgeball rule: [brief description of your rule]"
+   git commit -m "Add custom dodgeball rule: [brief description]"
    ```
 
-4. **Push to your fork**
+8. **Push to your fork**
 
    ```bash
    git push origin main
    ```
 
-### Part 4: Create a Pull Request
+9. **Continue to Part 3** to create your pull request
+
+#### 🌐 Option B: Using GitHub Web Interface
+
+1. **Go to your fork** (should be at `https://github.com/YOUR-USERNAME/git-dodgeball`)
+
+2. **Click on `dodgeball-rules.md`** in the file list
+
+3. **Click the pencil icon (✏️)** on the right side to edit the file
+
+4. **Edit line 6** - Replace `(Add your custom rule here!)` with your creative rule
+   - Be creative! Examples:
+     - "If you catch a ball while doing a backflip, your whole team is back in"
+     - "Every 2 minutes, all balls turn into water balloons"
+     - "Players can form a human shield by holding hands"
+
+5. **Scroll down to "Commit changes"**
+
+6. **Add a commit message** like: `Add custom dodgeball rule: [brief description]`
+
+7. **Select "Commit directly to the main branch"**
+
+8. **Click "Commit changes"**
+
+9. **Continue to Part 3** to create your pull request
+
+---
+
+### Part 3: Create a Pull Request
+
+**Everyone does this the same way (via GitHub web interface):**
 
 1. **Go to your fork on GitHub**
-   - Visit `https://github.com/YOUR-USERNAME/git-dodgeball`
+   - Visit: `https://github.com/YOUR-USERNAME/git-dodgeball`
 
-2. **Click "Contribute" then "Open pull request"**
+2. **You should see a yellow banner** saying "This branch is 1 commit ahead"
+   - Click the **"Contribute"** button
+   - Click **"Open pull request"**
 
-3. **Fill in the PR details**
-   - Title: "Add custom rule: [brief description]"
-   - Description: Explain your rule in a sentence or two
+3. **Fill in the PR details:**
+   - **Base repository:** should show `corylanou/git-dodgeball` (the original)
+   - **Head repository:** should show `YOUR-USERNAME/git-dodgeball` (your fork)
+   - **Title:** "Add custom rule: [brief description]"
+   - **Description:** Explain your rule in a sentence or two
 
 4. **Click "Create pull request"**
 
 5. **Wait for your instructor** to review and merge
 
-### Part 5: Handle Merge Conflicts (If You Get One)
+✅ **Success!** You've submitted your first pull request!
 
-If your instructor has already merged other pull requests, you'll need to resolve conflicts!
+---
 
-1. **Fetch the latest changes**
+### Part 4: Handle Merge Conflicts (If You Get One)
+
+If your instructor has already merged other pull requests, you'll need to resolve conflicts! This is the learning moment - don't skip it!
+
+#### 🖥️ Option A: Using Command Line
+
+1. **Fetch the latest changes from the original repo**
 
    ```bash
    git fetch upstream
    ```
 
-2. **Try to merge upstream changes**
+2. **Try to merge those changes into your branch**
 
    ```bash
    git merge upstream/main
    ```
 
-3. **If you see a conflict message:**
-   - Open `dodgeball-rules.md`
-   - Look for conflict markers:
+3. **If you see a conflict message**, Git will tell you which files have conflicts
 
-     ```markdown
-     <<<<<<< HEAD
-     6. Your rule here
-     =======
-     6. Someone else's rule
-     >>>>>>> upstream/main
-     ```
+4. **Open `dodgeball-rules.md`** - Look for conflict markers:
 
-4. **Resolve the conflict**
+   ```markdown
+   <<<<<<< HEAD
+   6. Your rule here
+   =======
+   6. Someone else's rule
+   >>>>>>> upstream/main
+   ```
+
+5. **Resolve the conflict** by editing the file:
    - Keep BOTH rules!
-   - Remove the conflict markers
-   - Renumber the rules so both are included:
+   - Remove the conflict markers (`<<<<<<<`, `=======`, `>>>>>>>`)
+   - Renumber so both rules are included:
 
      ```markdown
      6. Someone else's rule
      7. Your rule here
      ```
 
-5. **Stage the resolved file**
+6. **Stage the resolved file**
 
    ```bash
    git add dodgeball-rules.md
    ```
 
-6. **Complete the merge**
+7. **Complete the merge**
 
    ```bash
    git commit -m "Resolve merge conflict with upstream"
    ```
 
-7. **Push the resolution**
+8. **Push the resolution**
 
    ```bash
    git push origin main
    ```
 
-8. **Update your pull request** (it updates automatically!)
+9. **Your pull request updates automatically!** Check it on GitHub.
 
-### Part 6: Sync Your Fork (After Everything is Merged)
+#### 🌐 Option B: Using GitHub Web Interface
 
-Once your PR is merged, sync your fork with the latest changes:
+1. **GitHub will show "This branch has conflicts"** on your pull request
 
-1. **Fetch and merge**
+2. **Click "Resolve conflicts"** button on the PR page
+
+3. **You'll see the conflict in the editor:**
+
+   ```markdown
+   <<<<<<< YOUR-USERNAME:dodgeball-rules.md
+   6. Your rule here
+   =======
+   6. Someone else's rule
+   >>>>>>> main
+   ```
+
+4. **Edit directly in the web editor:**
+   - Keep BOTH rules!
+   - Remove the conflict markers
+   - Renumber the rules:
+
+     ```markdown
+     6. Someone else's rule
+     7. Your rule here
+     ```
+
+5. **Click "Mark as resolved"**
+
+6. **Click "Commit merge"**
+
+7. **Your PR is now updated and ready to merge!**
+
+---
+
+### Part 5: Sync Your Fork (After Your PR is Merged)
+
+Once your instructor merges your PR, sync your fork to get everyone's rules!
+
+#### 🖥️ Option A: Using Command Line
+
+1. **Fetch and merge the latest changes**
 
    ```bash
    git fetch upstream
    git merge upstream/main
    ```
 
-2. **Push to your fork**
+2. **Push to your fork to update it**
 
    ```bash
    git push origin main
    ```
 
 3. **Check the file** - you should now see everyone's rules!
+
+#### 🌐 Option B: Using GitHub Web Interface
+
+1. **Go to your fork:** `https://github.com/YOUR-USERNAME/git-dodgeball`
+
+2. **Click "Sync fork"** button (appears when your fork is behind)
+
+3. **Click "Update branch"**
+
+4. **View the file** - click on `dodgeball-rules.md` to see everyone's rules!
+
+---
 
 ## Common Issues & Solutions
 
