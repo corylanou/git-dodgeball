@@ -2,6 +2,15 @@
 
 Learn Git collaboration by contributing to a shared dodgeball rules document!
 
+## 📺 Watch This First (2 minutes)
+
+Before you start, watch this super quick video to understand the basics:
+
+**Git Explained in 100 Seconds** by Fireship
+👉 https://youtu.be/hwP7WQkmECE
+
+It's only 1 minute 40 seconds and covers exactly what you need: git init, staging files, commits, branches, and merging. Trust us - it makes everything click!
+
 ## New to Git Terms?
 
 If words like "fork," "clone," "upstream," or "pull request" are confusing, check out [GIT-TERMINOLOGY.md](GIT-TERMINOLOGY.md) first! It explains all these terms using real-world analogies that make sense.
